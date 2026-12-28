@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="panel.css"></head><body>
+<header><div><small>REVAA · FEEDBACK</small><h1>What did you mean?</h1></div><button id="close" aria-label="Close">×</button></header>
+<p>Help Revaa understand your voice commands better.</p>
+<label for="phrase">What Revaa heard</label><input id="phrase" placeholder="Say a command or type what was heard" maxlength="100">
+<label for="filter">Find the command you wanted</label><input id="filter" placeholder="Search commands…" autocomplete="off">
+<label for="commands">Command</label><select id="commands" size="6" aria-label="Select intended command"></select>
+<p id="help" class="hint">Choose a command. Some commands with changing text or sensitive actions cannot be trained.</p>
+<button id="save" class="primary">Save feedback</button><div id="status" role="status"></div>
+<p class="hint">Feedback stays on this device. Eligible phrase-to-command matches work after saving; speech recognition itself is not retrained.</p>
+<script src="../command-parser.js"></script><script src="panel.js"></script></body></html>

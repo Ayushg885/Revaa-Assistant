@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revaa · Command manual</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#10131a;color:#f5f7fc;font:16px/1.6 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px 20px 64px}h1{line-height:1.2}h2{margin-top:36px;color:#c9c4ff}a{color:#b9b3ff}code{color:#d9d5ff;white-space:normal}li{margin:8px 0}.intro{padding:20px;background:#1b2230;border:1px solid #30394b;border-radius:14px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #30394b}th{background:#1b2230}td:first-child{width:52%}a:focus-visible{outline:2px solid #b9b3ff;outline-offset:3px}@media(max-width:600px){main{padding:20px 12px}th,td{padding:9px;font-size:14px}}
+.categories{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.categories a{padding:8px 12px;background:#1b2230;border:1px solid #30394b;border-radius:9px;text-decoration:none}.categories a:hover{border-color:#b9b3ff}h2{scroll-margin-top:20px}
+</style></head><body><main>
+<h1>Revaa command manual</h1>
+<p>English · Hindi · Hinglish</p>
+<nav aria-label="Command categories" class="categories"><a href="#playback">Playback</a><a href="#volume">Volume & speed</a><a href="#youtube">YouTube & search</a><a href="#display">Ads & fullscreen</a><a href="#browser">Browser</a><a href="#page">Page controls</a><a href="#session">Listening & confirmation</a></nav>
+<section class="intro" aria-label="Getting started"><h2 style="margin-top:0">Start here</h2><ol><li>Open a regular website and click the Revaa extension icon.</li><li>Press <strong>Start command session</strong> and allow microphone access.</li><li>Say one command at a time, such as <strong>video chalao</strong> or <strong>set HD</strong>.</li><li>Say <strong>cancel</strong> or press <strong>Stop microphone</strong> to stop listening.</li></ol><p><strong>Brave:</strong> Start command session local voice-engine tab khol sakta hai. Us tab ko khula rakhein, phir jis website ko control karna hai us par wapas aayein. Desktop app zaroori nahi hai.</p><p><strong>Fullscreen / Skip Ad:</strong> Popup mein <strong>Enable trusted player controls</strong> on karein agar commands ko browser input chahiye.</p><p><strong>Set HD = 1080p on YouTube</strong>, when that video offers it. Basic playback commands also work on other sites with accessible HTML media.</p><p>“Back” rewinds the video; “browser back” navigates browser history. “Stop” pauses playback; “cancel” stops listening.</p><p>If a command fails, check <strong>LAST REQUEST</strong> and <strong>Inspect command log</strong> in the popup. Chrome settings pages cannot be controlled. Use your browser’s Find command to search this manual.</p></section>
+<p>Neeche diye gaye phrases parser ke supported examples hain. Speech recognition punctuation/capitalization badal sakta hai. Jahan number ya naam diya ho, us jagah apni value bolen.</p>
+<h2 id="playback">Playback aur seek</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bolne ka command</th><th scope="col">Kya karega</th></tr></thead><tbody>
+<tr><td><code>play</code>, <code>resume</code>, <code>video chalao</code></td><td>Video chalata/resume karta hai.</td></tr>
+<tr><td><code>pause</code>, <code>video roko</code>, <code>रोक दो</code></td><td>Video pause karta hai.</td></tr>
+<tr><td><code>stop</code></td><td>Playback pause karta hai; session band karne ke liye <code>cancel</code> bolein ya Stop button dabayein.</td></tr>
+<tr><td><code>next video</code>, <code>agla video chalao</code>, <code>अगला वीडियो</code></td><td>Agla YouTube video kholta hai.</td></tr>
+<tr><td><code>next short</code>, <code>agla short</code>, <code>previous short</code>, <code>पिछला शॉर्ट</code></td><td>Shorts feed mein agla ya pichhla Short kholta hai.</td></tr>
+<tr><td><code>previous video</code>, <code>pichla video kholo</code>, <code>पिछला वीडियो</code></td><td>Pichla YouTube video kholta hai.</td></tr>
+<tr><td><code>skip this video</code>, <code>skip video</code></td><td>Agle video par jata hai.</td></tr>
+<tr><td><code>forward</code>, <code>aage badho</code>, <code>aage karo</code></td><td>Video me 10 second aage karta hai.</td></tr>
+<tr><td><code>10 second aage karo</code>, <code>skip ahead 30 seconds</code></td><td>Bataye gaye samay jitna aage seek karta hai.</td></tr>
+<tr><td><code>back</code>, <code>backward</code>, <code>rewind</code>, <code>peeche karo</code>, <code>10 seconds rewind</code></td><td>Default 10 second ya bataye gaye samay jitna peeche karta hai.</td></tr>
+<tr><td><code>restart</code>, <code>replay</code>, <code>dobara chalao</code></td><td>Current video ko shuru se chalata hai.</td></tr>
+<tr><td><code>go to beginning</code>, <code>start from beginning</code></td><td>Video ke start par seek karta hai.</td></tr>
+<tr><td><code>go to end</code>, <code>jump to the end</code></td><td>Video ke end ke paas seek karta hai.</td></tr>
+<tr><td><code>seek to 1:25</code>, <code>play at 2:10</code></td><td>Timestamp par seek karta hai.</td></tr>
+<tr><td><code>jump to 50 percent</code></td><td>Video ke bataye percentage par seek karta hai.</td></tr>
+<tr><td><code>skip intro</code> / <code>skip outro</code></td><td>Intro ke liye 30 second aage; outro ke liye end ke paas seek. Chapter detect nahi hota.</td></tr>
+</tbody></table></div>
+<h2 id="volume">Awaaz aur playback speed</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bolne ka command</th><th scope="col">Kya karega</th></tr></thead><tbody>
+<tr><td><code>mute</code>, <code>awaaz band karo</code></td><td>Video mute karta hai.</td></tr>
+<tr><td><code>unmute</code>, <code>awaaz chalu karo</code></td><td>Mute hatata hai.</td></tr>
+<tr><td><code>volume up</code>, <code>awaaz badhao</code>, <code>volume badhao</code></td><td>Awaaz 10% badhata hai.</td></tr>
+<tr><td><code>volume down</code>, <code>awaaz kam karo</code>, <code>volume kam karo</code></td><td>Awaaz 10% ghatata hai.</td></tr>
+<tr><td><code>set volume to 40 percent</code></td><td>Awaaz ko diye gaye percentage par set karta hai.</td></tr>
+<tr><td><code>maximum volume</code> / <code>minimum volume</code></td><td>Volume 100% / 0% karta hai.</td></tr>
+<tr><td><code>increase volume by 20%</code> / <code>decrease volume by 15%</code></td><td>Diye gaye percentage jitna volume badhata/ghatata hai.</td></tr>
+<tr><td><code>faster</code>, <code>speed up</code>, <code>tez chalao</code></td><td>Playback speed ek step badhata hai.</td></tr>
+<tr><td><code>slower</code>, <code>slow down</code>, <code>dheema chalao</code></td><td>Playback speed ek step ghatata hai.</td></tr>
+<tr><td><code>normal speed</code>, <code>1x</code></td><td>Speed 1x karta hai.</td></tr>
+<tr><td><code>set speed to 1.5x</code></td><td>Di hui supported speed set karta hai.</td></tr>
+</tbody></table></div>
+<h2 id="youtube">YouTube navigation, search aur video selection</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bolne ka command</th><th scope="col">Kya karega</th></tr></thead><tbody>
+<tr><td><code>home</code>, <code>open YouTube home</code></td><td>YouTube home kholta hai.</td></tr>
+<tr><td><code>subscriptions</code>, <code>shorts</code>, <code>history</code></td><td>YouTube ka sambandhit section kholta hai.</td></tr>
+<tr><td><code>watch later</code>, <code>liked videos</code>, <code>playlists</code>, <code>library</code></td><td>Sambandhit YouTube list kholta hai.</td></tr>
+<tr><td><code>trending</code>, <code>music</code>, <code>gaming</code>, <code>education</code></td><td>Sambandhit YouTube section kholta hai.</td></tr>
+<tr><td><code>search YouTube for [query]</code></td><td>YouTube par query search karta hai; query ke original akshar bachaye jaate hain.</td></tr>
+<tr><td><code>search</code>, <code>खोजो</code></td><td>YouTube voice search ka microphone kholta hai.</td></tr>
+<tr><td><code>open search</code></td><td>YouTube search text box par focus karta hai.</td></tr>
+<tr><td><code>play first video</code>, <code>open result 3</code>, <code>select video 2</code></td><td>Context me numbered result/video kholta hai.</td></tr>
+<tr><td><code>open recommendation 2</code>, <code>play the first recommended video</code></td><td>Right-side recommendation select karta hai.</td></tr>
+<tr><td><code>play 3rd video</code>, <code>play video number 3</code>, <code>play third</code>, <code>open video 5</code>, <code>play the second video</code></td><td>Thumbnail badges ki wahi current numbering use karke video select/open karta hai.</td></tr>
+<tr><td><code>dusra video chalao</code>, <code>teesra video play karo</code>, <code>number 4 wala video chalao</code>, <code>pehla video kholo</code></td><td>Hinglish/Hindi ordinal se indexed card select karta hai.</td></tr>
+<tr><td><code>open video 5</code>, <code>number 4 wala video chalao</code></td><td>Side ke Mix/playlist videos aur dikhne wale Shorts cards bhi isi numbered list mein hain. Unke purple badge ka number bolen.</td></tr>
+<tr><td><code>open search result 2</code></td><td>Search result number 2 kholta hai.</td></tr>
+<tr><td><code>open channel</code>, <code>go to channel</code>, <code>open notifications</code>, <code>open profile menu</code></td><td>YouTube ke sambandhit visible section/control ko activate karta hai.</td></tr>
+<tr><td><code>open liked videos</code>, <code>open watch later</code>, <code>open my playlists</code>, <code>open my library</code></td><td>Apni YouTube list/library kholta hai.</td></tr>
+<tr><td><code>next song</code>, <code>play next in playlist</code></td><td>Playlist ka agla item chalata hai.</td></tr>
+<tr><td><code>previous song</code>, <code>play previous in playlist</code></td><td>Playlist ka pichla item chalata hai.</td></tr>
+<tr><td><code>shuffle playlist</code>, <code>repeat playlist</code>, <code>toggle repeat</code></td><td>Playlist ke visible shuffle/repeat control ko chalata hai.</td></tr>
+<tr><td><code>like video</code>, <code>unlike video</code></td><td>Video like/unlike control activate karta hai.</td></tr>
+<tr><td><code>subscribe</code>, <code>unsubscribe</code>, <code>open channel</code></td><td>Channel ka visible control activate/open karta hai.</td></tr>
+</tbody></table></div>
+<h2 id="display">Ads, captions, quality aur display</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bolne ka command</th><th scope="col">Kya karega</th></tr></thead><tbody>
+<tr><td><code>skip ad</code>, <code>skip ads</code>, <code>ad skip karo</code></td><td>Active ad ka visible, enabled Skip Ad button dabata hai aur result verify karta hai. Unskippable ad ko skip nahi karta; button enable hone par dobara bolein.</td></tr>
+<tr><td><code>close ad</code>, <code>hide ad</code>, <code>report ad</code>, <code>ad info</code></td><td>Sambandhit visible ad control kholta/activate karta hai.</td></tr>
+<tr><td><code>mute ad</code></td><td>Video mute karta hai.</td></tr>
+<tr><td><code>captions on</code>, <code>captions off</code>, <code>toggle captions</code></td><td>Captions control on/off/toggle karta hai.</td></tr>
+<tr><td><code>English subtitles</code>, <code>Hindi subtitles</code></td><td>Caption language menu me language select karne ki koshish karta hai.</td></tr>
+<tr><td><code>set HD</code>, <code>set full HD</code>, <code>HD karo</code>, <code>एचडी करो</code></td><td>YouTube video ko 1080p par set karta hai, agar available ho.</td></tr>
+<tr><td><code>720p</code>, <code>set quality to 1080p</code>, <code>auto quality</code></td><td>Video quality set karta hai.</td></tr>
+<tr><td><code>higher quality</code>, <code>lower quality</code></td><td>Quality menu me ek step badhata/ghatata hai.</td></tr>
+<tr><td><code>full screen</code>, <code>go fullscreen</code>, <code>make it fullscreen</code>, <code>expand video</code>, <code>full screen karo</code>, <code>video fullscreen mein karo</code>, <code>bada screen karo</code></td><td>YouTube video ko fullscreen karta hai; pehle se fullscreen ho to waise hi rakhta hai. Popup mein <strong>Enable trusted player controls</strong> on karein agar normal controls kaam na karein. YouTube tab active rakhein; browser temporary debugging banner dikha sakta hai.</td></tr>
+<tr><td><code>exit fullscreen</code>, <code>exit full screen</code>, <code>close fullscreen</code>, <code>normal screen</code>, <code>minimize video</code>, <code>fullscreen band karo</code>, <code>chhoti screen karo</code>, <code>wapas normal karo</code></td><td>Active video fullscreen se bahar aata hai; normal mode me ho to kuch nahi karta.</td></tr>
+<tr><td><code>theater mode</code>, <code>cinema mode</code>, <code>mini player</code></td><td>YouTube ke visible display control ko activate karta hai.</td></tr>
+<tr><td><code>open settings</code>, <code>close settings</code></td><td>Player settings menu kholta/band karta hai.</td></tr>
+<tr><td><code>sort comments</code>, <code>go to comments</code>, <code>go to description</code>, <code>collapse description</code></td><td>Comments tak scroll ya description expand/collapse karta hai.</td></tr>
+<tr><td><code>scroll to top</code>, <code>scroll to bottom</code>, <code>go to recommended videos</code></td><td>Page ke edge ya recommendation section tak scroll karta hai.</td></tr>
+<tr><td><code>hide player controls</code>, <code>show player controls</code></td><td>YouTube player ki upar aur neeche ki control bars chhupata ya wapas dikhata hai.</td></tr>
+<tr><td><code>ambient mode</code>, <code>ambient mode off</code></td><td>YouTube settings mein Ambient Mode available ho to use change karta hai.</td></tr>
+<tr><td><code>add to queue</code></td><td>Video menu mein Add to queue option khula ho to use activate karta hai.</td></tr>
+</tbody></table></div>
+<h2 id="browser">Browser commands</h2>
+<h2>Any-site media commands</h2>
+<p>YouTube uses its dedicated player adapter. Other regular websites use the visible HTML audio/video element when the site exposes one.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bolne ka command</th><th scope="col">Kya karega</th></tr></thead><tbody>
+<tr><td><code>play</code>, <code>resume</code>, <code>pause</code>, <code>stop</code></td><td>Visible HTML media ko chalata ya rokta hai.</td></tr>
+<tr><td><code>mute</code>, <code>unmute</code>, <code>volume up</code>, <code>volume down</code>, <code>set volume to 50 percent</code></td><td>Media ka mute aur volume badalta hai.</td></tr>
+<tr><td><code>forward 30 seconds</code>, <code>rewind 10 seconds</code>, <code>restart</code>, <code>jump to 50 percent</code></td><td>Current media me seek karta hai.</td></tr>
+<tr><td><code>speed 1.5x</code>, <code>faster</code>, <code>slower</code>, <code>normal speed</code></td><td>Media playback speed badalta hai.</td></tr>
+</tbody></table></div>
+<p>Ye site ke custom player, DRM restrictions, ya non-HTML media par kaam karne ki guarantee nahi deta. Unsupported ya blocked action Inspect log me error dikhata hai.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bolne ka command</th><th scope="col">Kya karega</th></tr></thead><tbody>
+<tr><td><code>open tab</code>, <code>new tab</code></td><td>Naya tab kholta hai.</td></tr>
+<tr><td><code>close tab</code>, <code>close current tab</code>, <code>tab band karo</code></td><td>Current tab band karta hai.</td></tr>
+<tr><td><code>close all tabs</code>, <code>tabs band karo</code></td><td>Confirmation maangta hai; confirm par Revaa wala tab chhodkar baaki tabs band karta hai.</td></tr>
+<tr><td><code>next tab</code>, <code>previous tab</code>, <code>switch to tab 3</code></td><td>Browser tab badalta hai.</td></tr>
+<tr><td><code>reopen closed tab</code></td><td>Aakhri band tab restore karta hai.</td></tr>
+<tr><td><code>browser back</code>, <code>browser forward</code></td><td>Browser history me pichhe/aage jata hai.</td></tr>
+<tr><td><code>go back</code></td><td>Ambiguous hone ke karan koi action nahi karta; <code>browser back</code> ya <code>previous video</code> saaf bolen.</td></tr>
+<tr><td><code>open example.com</code>, <code>go to https://example.com</code></td><td>HTTP/HTTPS address kholta hai.</td></tr>
+<tr><td><code>search web for [query]</code>, <code>search Google for [query]</code></td><td>Web search results kholta hai.</td></tr>
+<tr><td><code>find on page [text]</code></td><td>Current page mein diya hua text dhoondhta hai.</td></tr>
+<tr><td><code>reload page</code>, <code>zoom in</code>, <code>zoom out</code>, <code>reset zoom</code></td><td>Page refresh ya zoom badalta hai.</td></tr>
+<tr><td><code>open browser history</code>, <code>open browser downloads</code>, <code>open browser bookmarks</code></td><td>Chrome ka sambandhit page kholta hai.</td></tr>
+</tbody></table></div>
+<h2 id="page">Page, keyboard aur mouse/DOM interaction</h2>
+<p>Ye commands page ke visible DOM elements par kaam karte hain; unique target milna zaroori hai.</p>
+<p><strong>Google sign-in:</strong> Login screen par “do login”, “Google se login” ya “sign in with Google” bolen. Google account selection, consent aur verification browser mein complete karein.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bolne ka command</th><th scope="col">Kya karega</th></tr></thead><tbody>
+<tr><td><code>click search</code>, <code>press the sign in button</code>, <code>activate [naam]</code></td><td>Naam se match hue ek visible element ko click karta hai; risky click confirmation maang sakta hai.</td></tr>
+<tr><td><code>click the second button</code>, <code>click first link</code></td><td>Nirdharit role ka numbered visible element click karta hai.</td></tr>
+<tr><td><code>open [naam] in a new tab</code></td><td>Naam se match hua link naye tab me kholta hai.</td></tr>
+<tr><td><code>focus search box</code>, <code>focus [naam] input</code></td><td>Search box ya named input focus karta hai.</td></tr>
+<tr><td><code>next input</code>, <code>previous input</code></td><td>Agle/pichhle form input par focus karta hai.</td></tr>
+<tr><td><code>focus next interactive element</code>, <code>focus previous interactive element</code></td><td>Agle/pichhle visible interactive control par focus karta hai.</td></tr>
+<tr><td><code>type [text]</code>, <code>write [text]</code>, <code>[text] likho</code></td><td>Focused editable field me wahi text type karta hai.</td></tr>
+<tr><td><code>press enter</code>, <code>press escape</code>, <code>press tab</code>, <code>press backspace</code></td><td>Supported key focused element ko bhejta hai. Enter ka submit behavior simit hai.</td></tr>
+<tr><td><code>press control a</code>, <code>press ctrl c</code>, <code>press ctrl v</code></td><td>Select all, copy ya paste action chalata hai.</td></tr>
+<tr><td><code>close popup</code>, <code>dismiss dialog</code></td><td>Visible dialog ka clear close/dismiss control activate karta hai. Consent ya doosra choice khud select nahi karta.</td></tr>
+<tr><td><code>focus main content</code>, <code>go to page content</code></td><td>Page ke main landmark/article par keyboard focus le jata hai.</td></tr>
+<tr><td><code>select all</code>, <code>copy</code>, <code>cut</code>, <code>paste</code>, <code>undo</code>, <code>redo</code></td><td>Focused editable field me supported editing action karta hai.</td></tr>
+<tr><td><code>delete previous word</code></td><td>Cursor ke pehle ka word mitata hai.</td></tr>
+<tr><td><code>next slide</code>, <code>previous slide</code>, <code>agla slide</code>, <code>pichli slide</code></td><td>Google Slides slideshow mein slide badalne ka request bhejta hai.</td></tr>
+<tr><td><code>scroll down</code>, <code>scroll up</code>, <code>page down</code>, <code>page up</code>, <code>scroll down one screen</code></td><td>Page ko scroll karta hai.</td></tr>
+<tr><td><code>scroll down by 300 pixels</code>, <code>scroll up inside [naam]</code></td><td>Page/naam wale container ko nirdharit distance scroll karta hai.</td></tr>
+<tr><td><code>scroll continuously down</code>, <code>scroll continuously up</code></td><td>Lagatar scroll karta hai; agla voice command aate hi rukta hai.</td></tr>
+<tr><td><code>scroll down inside [naam]</code>, <code>scroll up inside [naam]</code></td><td>Match hue page container ke andar scroll karta hai.</td></tr>
+<tr><td><code>stop scrolling</code></td><td>Lagatar scrolling rokta hai; playback pause nahi hota.</td></tr>
+<tr><td><code>slide down</code>, <code>swipe up</code></td><td>Saadharan page par scroll; Shorts par agla/pichla Short.</td></tr>
+<tr><td><code>click next button</code>, <code>click previous link</code></td><td>Agle/pichhle interactive element par focus karta hai; OS mouse click nahi hota.</td></tr>
+<tr><td><code>double click [naam]</code>, <code>right click [naam]</code>, <code>drag</code>, <code>hover over [naam]</code></td><td>Parser unsupported pointer intent report karta hai; browser extension trusted pointer gesture nahi bana sakta.</td></tr>
+</tbody></table></div>
+<h2 id="session">Session control aur confirmation</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bolne ka command</th><th scope="col">Kya karega</th></tr></thead><tbody>
+<tr><td><code>confirm</code></td><td>Pending protected action ko confirm karta hai.</td></tr>
+<tr><td><code>decline</code>, <code>no cancel</code></td><td>Pending action cancel karta hai.</td></tr>
+<tr><td><code>cancel</code>, <code>stop listening</code>, <code>close Revaa</code></td><td>Microphone session band karta hai aur persistent auto-start ko off karta hai. Dobara chalane ke liye Start ya switch on karein.</td></tr>
+</tbody></table></div>
+<h2>Parser ke kuch kaam ke niyam</h2>
+<ul>
+<li><code>previous video</code> / <code>pichla video kholo</code> Revaa ke dekhe hue last different video ko kholta hai. <code>previous song</code> playlist ka previous item hai. Tracking Revaa enable rehne ke dauran shuru hoti hai.</li>
+<li><code>next tab</code> browser tab hai; <code>next video</code> YouTube video hai.</li>
+<li><code>browser back</code> browser history hai; <code>previous video</code> YouTube navigation hai. Sirf <code>go back</code> nahi chalaya jata.</li>
+<li><code>forward</code> media me chhota seek hai; <code>browser forward</code> history hai.</li>
+<li><code>stop scrolling</code> scroll rokta hai; <code>pause</code> video rokta hai.</li>
+<li>Ek hi utterance me vipreet playback actions hon to parser unknown deta hai.</li>
+<li><code>click</code>/DOM commands ka natija page ke accessible, visible elements par nirbhar karta hai. OS cursor ko chalana ya trusted physical input banana supported nahi hai.</li>
+</ul>
+</main></body></html>

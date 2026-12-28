@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+revaa-extension.zip
+.env
+.env.*
+.DS_Store
+dist/
+build/

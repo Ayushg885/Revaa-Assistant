@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Revaa</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131a;--panel:#1b2230;--muted:#a7b1c2;--accent:#7166f5;--line:#30394b}
+    *{box-sizing:border-box}body{margin:0;width:320px;padding:18px;background:var(--bg);color:#f5f7fc;font:14px/1.45 system-ui,sans-serif}
+    header{display:flex;align-items:center;gap:11px;margin-bottom:18px}.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#857cff,#5348d9);font-size:20px;font-weight:800}h1{font-size:18px;margin:0}header p{margin:1px 0 0;color:var(--muted);font-size:12px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}.state{display:flex;align-items:center;gap:9px;font-weight:650}.dot{width:9px;height:9px;border-radius:50%;background:#7c8798}.dot.on{background:#5cd69a;box-shadow:0 0 9px #5cd69a66}.sub{color:var(--muted);font-size:12px;margin:5px 0 0 18px;min-height:17px}
+    button{width:100%;min-height:42px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;font-size:14px}button.secondary{margin-top:8px;background:#30394b}button:focus-visible,input:focus-visible{outline:2px solid #b0aaff;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}
+    label{display:block;margin:14px 0 4px;font-size:12px;color:#d1d7e2}input{width:100%;accent-color:var(--accent)}.hint{color:var(--muted);font-size:11px;margin:12px 0 0}.error{color:#ffaaa8}
+    .transcript-label{font-size:11px;color:var(--muted);margin:0 0 5px}.transcript{min-height:43px;margin:0;padding:9px 10px;border-radius:8px;background:#121722;border:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}.transcript.interim{color:#aab5c8;font-style:italic}.confidence{display:flex;justify-content:space-between;margin-top:6px;color:var(--muted);font-size:10px}.meter{height:4px;border-radius:4px;background:#30394b;overflow:hidden;margin-top:4px}.meter span{display:block;height:100%;width:0;background:#6ed49b;transition:width .12s}select{width:100%;padding:8px;background:#121722;color:#f5f7fc;border:1px solid var(--line);border-radius:8px}a{color:#b9b3ff}a:focus-visible,summary:focus-visible{outline:2px solid #b0aaff;outline-offset:3px}.guide-list{padding-left:18px;font-size:12px}.guide-list li{margin:8px 0}details summary{cursor:pointer;font-weight:650}details label{margin-top:9px}.settings-note{font-size:10px;color:var(--muted);line-height:1.4}
+  .inspect{max-height:120px;overflow:auto;font-size:10px;color:var(--muted);margin:9px 0}.inspect-row{display:grid;grid-template-columns:58px 1fr;gap:5px;padding:4px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.inspect-row.error{color:#ffaaa8}
+    .manual-link{display:block;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none;font-weight:650}.manual-link small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px}.manual-link:hover{border-color:var(--accent)}
+  </style>
+</head>
+<body>
+  <header><img class="logo" src="icons/revaa-48.png" alt="" width="38" height="38"><div><h1>Revaa</h1><p>Voice control for the web</p></div></header>
+  <a class="manual-link" href="manual.html" target="_blank" rel="noopener" aria-label="Open command manual in a new tab">Command manual ↗<small>English · Hindi · Hinglish — commands and setup</small></a>
+  <section class="card" aria-live="polite"><div class="state"><span id="dot" class="dot"></span><span id="mode">Checking tab…</span></div><p id="detail" class="sub">Microphone is off</p></section>
+  <section class="card" aria-live="polite"><p class="transcript-label">LAST REQUEST</p><p id="transcript" class="transcript interim">Waiting for speech…</p></section>
+  <button id="start">Start command session</button><button id="stop" class="secondary">Stop microphone</button>
+  <button id="gesture-panel" class="secondary">Open hand gesture camera</button>
+  <p id="local-note" class="hint" hidden>The local speech engine uses an extension tab. Keep that tab open; audio stays on this device.</p>
+  <label><input id="autoStart" type="checkbox"> Keep Revaa listening until I stop it</label>
+  <section class="card"><details><summary>Quick start · Common commands</summary>
+    <p class="hint">Open a website, press Start command session, allow the microphone, then say one command at a time. English, Hindi aur Hinglish examples:</p>
+    <ul class="guide-list">
+      <li><strong>Play / pause:</strong> “video chalao”, “pause”</li>
+      <li><strong>Seek 10 seconds:</strong> “forward”, “back”</li>
+      <li><strong>YouTube quality:</strong> “set HD” → 1080p (if available); “auto quality”</li>
+      <li><strong>Player:</strong> “fullscreen”, “exit full screen”, “skip ad”</li>
+      <li><strong>Volume:</strong> “volume up”, “mute”</li>
+      <li><strong>Select a video:</strong> “play video number 3” using its numbered badge</li>
+      <li><strong>Page / browser:</strong> “scroll down”, “browser back”, “open a new tab”</li>
+      <li><strong>Stop listening:</strong> “cancel” or Stop microphone. “Stop” only pauses playback.</li>
+    </ul>
+    <p class="hint">Check LAST REQUEST and Inspect command log if a command fails. Quality commands use YouTube; other sites support basic media controls when available.</p>
+    <p><a href="manual.html" target="_blank" rel="noopener">Open full command manual ↗</a></p>
+  </details></section>
+  <p class="hint">Recent transcripts and the two latest YouTube video IDs are stored locally. Browser speech service mode may process audio remotely. <a href="PRIVACY.md" target="_blank" rel="noopener">Privacy details</a></p>
+  <section class="card"><details><summary>Advanced recognition settings</summary>
+    <label for="local-language">Local engine language (Brave)</label><select id="local-language"><option value="auto">English / Hindi / Hinglish (automatic)</option><option value="english">English</option><option value="hindi">Hindi / Hinglish</option></select>
+    <label for="language">Recognition language</label><select id="language"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="hi-IN">Hindi (India)</option><option value="en-GB">English (UK)</option></select>
+    <label for="processing">Processing mode</label><select id="processing"><option value="extension">Extension local engine (Brave)</option><option value="browser" selected>Browser speech service</option><option value="local">On-device only (when supported)</option></select>
+    <label for="microphone">Microphone</label><select id="microphone"><option value="default">System default</option></select>
+    <label><input id="echo" type="checkbox" checked> Echo cancellation</label><label><input id="noise" type="checkbox" checked> Noise suppression</label><label><input id="gain" type="checkbox" checked> Mic auto gain</label>
+    <button id="save-settings" class="secondary" type="button">Save recognition settings</button>
+    <p class="settings-note">Chrome 135+ is required so recognition can use the processed microphone track. Revaa requests system-audio echo cancellation where available, then falls back to standard echo cancellation. The live status reports the settings Chrome actually applied. Local mode never falls back to cloud.</p>
+  </details></section>
+  <section class="card"><details><summary>Inspect command log</summary><div id="inspect" aria-live="polite" class="inspect">Command results and errors will appear here.</div><button id="clear-inspect" class="secondary" type="button">Clear inspect log</button></details></section>
+  <p id="last" class="hint">Try: “pause video”, “next episode”, “search this site for…”, “open a new tab”.</p>
+  <p class="hint">Commands below 45% browser speech confidence are ignored; confirmations require 65%. Chrome may omit this score. Revaa does not save audio.</p>
+  <section class="card"><label><input id="trusted-player-input" type="checkbox"> Enable trusted player controls</label><p class="hint">Allows Revaa to briefly attach the browser debugger to the focused YouTube tab for fullscreen and Skip Ad. Chrome requires debugger permission at installation; this switch explicitly enables its use. You can turn it off anytime.</p></section>
+  <section class="card"><details><summary>Improve command accuracy</summary>
+    <label><input id="automatic-learning" type="checkbox" checked> Automatically learn from verified player outcomes</label>
+    <p class="hint">Learns supported misheard commands locally as you use them. Your manual corrections take priority. Successful execution does not prove intent.</p>
+    <p class="hint">Teach a short misheard phrase. Give positive feedback on three separate correct examples to activate it. Feedback stays on this device.</p>
+    <label for="learning-phrase">Misheard phrase</label><input id="learning-phrase" type="text" maxlength="100" placeholder="Paste the transcript here">
+    <label for="learning-command">Intended command</label><select id="learning-command"></select>
+    <button id="learning-good" type="button">Correct match (+1)</button>
+    <button id="learning-bad" type="button" class="secondary">Wrong match (−1)</button>
+    <button id="learning-reset" type="button" class="secondary">Delete learned commands</button>
+    <p id="learning-status" class="hint" role="status"></p>
+  </details></section>
+  <script src="command-parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Revaa · Local voice engine</title>
+<style>body{background:#10131d;color:#edf0ff;font:18px system-ui;max-width:680px;margin:10vh auto;padding:24px}button{background:#7564fa;color:white;border:0;border-radius:12px;padding:16px 24px;font:inherit;margin:8px}p{line-height:1.6}#status{color:#bcb3ff}small{color:#a8b0c4}</style></head>
+<body><h1>Revaa voice control</h1><p id="status" role="status">Preparing local speech engine…</p><p id="transcript"></p>
+<button id="start">Start listening</button><button id="stop">Stop microphone</button>
+<p>Keep this tab open, then return to YouTube or another website. Use the extension popup to start or stop. Closing this tab stops the microphone.</p>
+<small>The multilingual Whisper Base model is included in this extension. No model download or internet connection is needed for recognition. Audio is processed on this device and is not uploaded. English and Hindi are supported; Hinglish accuracy and speed depend on your device.</small>
+<script src="../audio-capture.js"></script><script type="module" src="listener.js"></script></body></html>

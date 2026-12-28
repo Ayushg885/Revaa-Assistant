@@ -1,0 +1,13 @@
+{
+  "name": "revaa-youtube-voice-control",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Manifest V3 voice control extension for YouTube and the web",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "audit:commands": "node command-conflict-audit.js",
+    "check": "npm test && npm run audit:commands",
+    "benchmark:parse": "node benchmark-parser.js",
+    "package": "node scripts/verify-speech-model.cjs && python3 scripts/package-extension.py"
+  }
+}
